@@ -1,110 +1,76 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>lmesportivabet — demonstração</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LM EsportivaBet | Arena Demo</title>
 <style>
-:root{--gold:#e8b84b;--bg:#101010;--panel:#1b1b1b;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:16px Arial,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;background:#080808;border-bottom:1px solid #333}
-.logo{font-weight:900;color:var(--gold);font-size:20px}.balance{text-align:right;color:var(--gold);font-size:13px}
-nav{display:flex;gap:8px;padding:12px;overflow:auto;background:#141414}
-button{cursor:pointer;border-radius:8px;padding:11px;border:1px solid #444;background:#292929;color:#fff}
-nav button.active,.primary{background:var(--gold);color:#111;border-color:var(--gold);font-weight:bold}
-main{max-width:900px;margin:auto;padding:16px}.hero{padding:24px 18px;background:linear-gradient(120deg,#29200d,#141414);border:1px solid #57451e;border-radius:14px}
-h1{color:var(--gold);font-size:27px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.section-title{color:var(--gold);margin:24px 0 12px}
-.card{background:var(--panel);border:1px solid #303030;border-radius:12px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.match{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.odds{display:flex;gap:7px;margin-top:14px}.odds button{flex:1;color:var(--gold)}
-input{width:100%;padding:12px;background:#101010;color:white;border:1px solid #444;border-radius:8px;margin:8px 0;font-size:16px}
-.primary{width:100%;border:0}.hidden{display:none}.notice{font-size:12px;color:#d6bc77;line-height:1.5;margin-top:18px}
-.result{color:var(--gold);font-size:20px}footer{text-align:center;padding:24px;color:#777;font-size:12px}
-@media(max-width:480px){header{padding:13px}.logo{font-size:16px}main{padding:12px}.hero{padding:20px 15px}}
-</style>
-</head>
+:root{--gold:#f2c45c;--gold2:#a87920;--bg:#080a0d;--panel:#12161c;--panel2:#191f27;--line:#2b3038;--muted:#9aa3af;--green:#2ecc71}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f7f9;font:15px Inter,system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090b0f;border-bottom:1px solid var(--line);padding:13px max(16px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:1000;letter-spacing:.4px;font-size:20px}.brand b{color:var(--gold)}.brand small{display:block;color:#8e949e;font-size:9px;letter-spacing:2px;margin-top:3px}
+.wallet{border:1px solid #69501f;background:#211b0e;padding:9px 13px;border-radius:10px;color:var(--gold);font-weight:800;white-space:nowrap}.wallet small{display:block;color:#b7a06b;font-size:9px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px max(16px,calc((100% - 1180px)/2));background:#0d1015;border-bottom:1px solid var(--line)}
+nav button,.chip{border:1px solid var(--line);background:#171c23;color:#cbd0d7;border-radius:9px;padding:10px 15px;white-space:nowrap;font-weight:700;cursor:pointer}
+nav button.active,.chip.active{background:var(--gold);color:#15110a;border-color:var(--gold)}
+main{max-width:1180px;margin:auto;padding:20px 16px 50px}
+.hero{border:1px solid #5b461e;border-radius:17px;padding:28px;background:radial-gradient(ellipse at 85% 20%,#4b3717 0,transparent 40%),linear-gradient(115deg,#211a0e,#12161c 65%);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(27px,5vw,46px);line-height:1.05;margin:10px 0}.hero p{color:#b9bec7;max-width:520px;line-height:1.55}.hero-mark{font-size:72px;filter:drop-shadow(0 8px 18px #000)}
+.btn{background:linear-gradient(135deg,#f7d77e,#c18c2d);border:0;border-radius:9px;padding:11px 15px;color:#17120a;font-weight:900;cursor:pointer}.btn.secondary{background:#222a34;color:#e8edf4;border:1px solid #39414d}.btn:disabled{opacity:.45;cursor:not-allowed}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:28px 0 13px}.section-head h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile,.game,.match,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px}.tile{cursor:pointer;transition:.15s}.tile:hover{border-color:var(--gold);transform:translateY(-2px)}.tile .emoji{font-size:30px}.tile h3{margin:9px 0 5px}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.match{margin:11px 0}.matchtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.teams{font-weight:800}.league{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1px}.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.odd{background:#202731;border:1px solid #343d49;color:var(--gold);border-radius:8px;padding:10px 5px;font-weight:900;cursor:pointer}.odd span{display:block;color:#aeb6c1;font-size:10px;margin-bottom:4px}.odd.selected{background:#4a3917;border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.game{text-align:center}.game .big{font-size:48px;margin:6px}.game h3{margin:7px}.game p{color:var(--muted);font-size:12px}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #39414d;background:#0d1117;color:white;margin:7px 0 12px;font-size:15px}
+label{display:block;text-align:left;color:#b8c0ca;font-size:12px}.result{color:var(--gold);font-weight:900;min-height:24px;margin:12px 0}.notice{border:1px solid #54431f;background:#19160f;color:#c9b47e;border-radius:10px;padding:12px;font-size:11px;line-height:1.5;margin-top:24px}
+.history-item{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.history-item:last-child{border:0}
+.hidden{display:none!important}footer{text-align:center;color:#66707d;padding:25px 12px;border-top:1px solid var(--line);font-size:11px}
+@media(max-width:700px){header{padding:11px 13px}.brand{font-size:17px}.wallet{font-size:12px;padding:8px}.hero{padding:22px 18px}.hero-mark{font-size:48px}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}main{padding:15px 12px 35px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.hero-mark{display:none}}
+</style></head>
 <body>
-<header>
-  <div class="logo">LM ESPORTIVABET</div>
-  <div class="balance">SALDO DEMO<br><strong id="balance">R$ 1.000,00</strong></div>
-</header>
-<nav>
-  <button class="active" onclick="tab('home',this)">Início</button>
-  <button onclick="tab('sports',this)">Esportes</button>
-  <button onclick="tab('casino',this)">Cassino</button>
-  <button onclick="tab('history',this)">Histórico</button>
-</nav>
+<header><div class="brand">LM <b>ESPORTIVABET</b><small>ARENA DE ENTRETENIMENTO • DEMO</small></div><div class="wallet"><small>CRÉDITOS FICTÍCIOS</small><span id="balance">R$ 1.000,00</span></div></header>
+<nav><button class="active" onclick="show('home',this)">⌂ Início</button><button onclick="show('sports',this)">⚽ Esportes</button><button onclick="show('casino',this)">♠ Cassino</button><button onclick="show('history',this)">▤ Histórico</button></nav>
 <main>
 <section id="home">
-  <div class="hero">
-    <h1>Seu jogo. Seu estilo.</h1>
-    <p>Esportes e jogos virtuais em uma experiência de demonstração.</p>
-    <button class="primary" onclick="tab('sports',document.querySelectorAll('nav button')[1])">Explorar esportes</button>
-    <p class="notice">DEMONSTRAÇÃO: créditos fictícios. Sem depósitos, saques ou apostas reais.</p>
-  </div>
-  <h2 class="section-title">Escolha sua experiência</h2>
-  <div class="grid">
-    <div class="card"><h3>⚽ Apostas esportivas</h3><p class="muted">Partidas fictícias e odds de exemplo.</p><button class="primary" onclick="tab('sports',document.querySelectorAll('nav button')[1])">Ver partidas</button></div>
-    <div class="card"><h3>🎲 Cassino virtual</h3><p class="muted">Roleta e dados com créditos fictícios.</p><button class="primary" onclick="tab('casino',document.querySelectorAll('nav button')[2])">Abrir cassino</button></div>
-  </div>
+<div class="hero"><div><div class="eyebrow">BEM-VINDO À ARENA</div><h1>Jogue no modo<br><span style="color:var(--gold)">demonstração.</span></h1><p>Explore partidas fictícias e minijogos de cassino. Tudo funciona com créditos de teste, sem dinheiro real.</p><button class="btn" onclick="show('sports',document.querySelectorAll('nav button')[1])">Explorar jogos →</button></div><div class="hero-mark">🏆</div></div>
+<div class="section-head"><h2>Escolha sua arena</h2><span class="muted">100% DEMO</span></div>
+<div class="grid">
+<div class="tile" onclick="show('sports',document.querySelectorAll('nav button')[1])"><div class="emoji">⚽</div><h3>Esportes</h3><p>Partidas fictícias, odds de exemplo e palpites simulados.</p></div>
+<div class="tile" onclick="show('casino',document.querySelectorAll('nav button')[2])"><div class="emoji">🎰</div><h3>Slots demo</h3><p>Gire os símbolos e veja uma rodada de demonstração.</p></div>
+<div class="tile" onclick="show('casino',document.querySelectorAll('nav button')[2])"><div class="emoji">🎡</div><h3>Roleta</h3><p>Escolha vermelho ou preto e teste a sorte virtual.</p></div>
+<div class="tile" onclick="show('casino',document.querySelectorAll('nav button')[2])"><div class="emoji">🎲</div><h3>Dados</h3><p>Role dois dados virtuais e confira a soma.</p></div>
+<div class="tile" onclick="show('history',document.querySelectorAll('nav button')[3])"><div class="emoji">📊</div><h3>Meu histórico</h3><p>Acompanhe suas simulações e saldo de demonstração.</p></div>
+<div class="tile" onclick="resetDemo()"><div class="emoji">🪙</div><h3>Reiniciar créditos</h3><p>Volte ao saldo inicial de R$ 1.000 fictícios.</p></div>
+</div></section>
+<section id="sports" class="hidden"><div class="eyebrow">PLACAR DE TESTE</div><div class="section-head"><h2>⚽ Esportes</h2><span class="muted">EVENTOS INVENTADOS</span></div><div class="muted">Selecione uma opção para abrir o simulador de palpite.</div>
+<div class="match"><div class="matchtop"><div><div class="league">LIGA DEMO • JOGO 01</div><p class="teams">🦁 Leões FC <span class="muted">vs</span> 🦅 Águias FC</p></div><span class="muted">Hoje • 19:30</span></div><div class="odds"><button class="odd" onclick="pick(this,'Leões FC',2.1)"><span>CASA</span>2.10</button><button class="odd" onclick="pick(this,'Empate',3.2)"><span>EMPATE</span>3.20</button><button class="odd" onclick="pick(this,'Águias FC',2.8)"><span>FORA</span>2.80</button></div></div>
+<div class="match"><div class="matchtop"><div><div class="league">LIGA DEMO • JOGO 02</div><p class="teams">🐯 Tigres <span class="muted">vs</span> 🦅 Falcões</p></div><span class="muted">Amanhã • 16:00</span></div><div class="odds"><button class="odd" onclick="pick(this,'Tigres',1.9)"><span>CASA</span>1.90</button><button class="odd" onclick="pick(this,'Empate',3.5)"><span>EMPATE</span>3.50</button><button class="odd" onclick="pick(this,'Falcões',3.1)"><span>FORA</span>3.10</button></div></div>
+<div id="slip" class="panel hidden"><h3>Bilhete de demonstração</h3><p id="picked" class="muted"></p><label>Valor em créditos fictícios</label><input id="stake" type="number" min="1" placeholder="Ex.: 20"><button class="btn" onclick="simulateBet()">Simular palpite</button><p id="betresult" class="result"></p></div>
 </section>
-
-<section id="sports" class="hidden">
-  <h2 class="section-title">Partidas de demonstração</h2>
-  <p class="muted">Times e odds inventados para testar a interface.</p>
-  <div class="card">
-    <div class="match"><strong>🟢 Leões FC</strong><span>VS</span><strong>Águias FC 🔴</strong></div>
-    <div class="odds">
-      <button onclick="choose('Leões FC',2.1)">1<br>2.10</button>
-      <button onclick="choose('Empate',3.2)">X<br>3.20</button>
-      <button onclick="choose('Águias FC',2.8)">2<br>2.80</button>
-    </div>
-  </div>
-  <div class="card">
-    <div class="match"><strong>🔵 Tigres</strong><span>VS</span><strong>Falcões ⚫</strong></div>
-    <div class="odds">
-      <button onclick="choose('Tigres',1.9)">1<br>1.90</button>
-      <button onclick="choose('Empate',3.5)">X<br>3.50</button>
-      <button onclick="choose('Falcões',3.1)">2<br>3.10</button>
-    </div>
-  </div>
-  <div id="betbox" class="card hidden">
-    <h3>Simular palpite</h3><p id="selection"></p>
-    <label for="stake">Créditos fictícios</label><input id="stake" type="number" min="1" step="1" placeholder="Ex.: 10">
-    <button class="primary" onclick="place()">Simular</button>
-  </div>
-</section>
-
-<section id="casino" class="hidden">
-  <h2 class="section-title">Cassino virtual</h2>
-  <div class="grid">
-    <div class="card"><h3>🎡 Roleta de demonstração</h3><p class="muted">Escolha uma cor. Acerto simulado paga 2x.</p>
-      <div class="odds"><button onclick="roulette('Vermelho')">Vermelho</button><button onclick="roulette('Preto')">Preto</button></div>
-      <p id="rouletteResult" class="result"></p>
-    </div>
-    <div class="card"><h3>🎲 Dados virtuais</h3><p class="muted">Role dois dados de demonstração.</p><button class="primary" onclick="dice()">Rolar dados</button><p id="diceResult" class="result"></p>
-    </div>
-  </div>
-</section>
-
-<section id="history" class="hidden">
-  <h2 class="section-title">Histórico</h2><div class="card" id="historyList">Nenhuma atividade ainda.</div>
-</section>
-<p class="notice">Protótipo demonstrativo. Não representa uma casa de apostas real. Saldo, partidas, odds e resultados são fictícios; não há pagamentos nem prêmios em dinheiro.</p>
-</main>
-<footer>lmesportivabet · Projeto de demonstração</footer>
+<section id="casino" class="hidden"><div class="eyebrow">JOGOS VIRTUAIS</div><div class="section-head"><h2>♠ Cassino demo</h2><span class="muted">SEM PRÊMIOS REAIS</span></div>
+<div class="two">
+<div class="game"><div class="big">🎡</div><h3>Roleta de cores</h3><p>Escolha uma cor. Resultado aleatório de demonstração.</p><label>Cor escolhida</label><select id="color"><option>Vermelho</option><option>Preto</option></select><label>Créditos para a rodada</label><input id="rouletteStake" type="number" min="1" value="10"><button class="btn" onclick="roulette()">Girar roleta</button><div id="rouletteResult" class="result"></div></div>
+<div class="game"><div class="big">🎲</div><h3>Dados da sorte</h3><p>Role dois dados virtuais. A soma aparece abaixo.</p><button class="btn" onclick="dice()">Rolar dados</button><div id="diceResult" class="result">— + —</div></div>
+<div class="game"><div class="big" id="slotDisplay">🍒 ⭐ 🔔</div><h3>Slots demo</h3><p>Gire três símbolos. Combinações iguais dão créditos fictícios.</p><label>Créditos para a rodada</label><input id="slotStake" type="number" min="1" value="10"><button class="btn" onclick="slots()">Girar símbolos</button><div id="slotResult" class="result"></div></div>
+<div class="game"><div class="big">🪙</div><h3>Créditos demo</h3><p>Saldo inicial de R$ 1.000 fictícios. Reinicie quando quiser.</p><button class="btn secondary" onclick="resetDemo()">Restaurar saldo inicial</button><div class="result">R$ 1.000,00</div></div>
+</div></section>
+<section id="history" class="hidden"><div class="eyebrow">SUA ATIVIDADE</div><div class="section-head"><h2>▤ Histórico</h2><button class="btn secondary" onclick="clearHistory()">Limpar histórico</button></div><div class="panel" id="historyList"><p class="muted">Nenhuma atividade ainda. Faça uma simulação para começar.</p></div></section>
+<div class="notice"><b>AVISO — AMBIENTE DE DEMONSTRAÇÃO.</b> Este site é um protótipo recreativo. Todos os jogos, equipes, odds, resultados e créditos são fictícios. Não aceita depósitos, pagamentos ou saques, não oferece prêmios e não representa eventos esportivos reais.</div>
+</main><footer>© 2026 LM ESPORTIVABET • PROJETO DEMONSTRATIVO</footer>
 <script>
-let balance=1000,selection=null,history=[];
+let balance=1000,choice=null,history=[];
 const fmt=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function update(){document.getElementById('balance').textContent=fmt(balance)}
-function log(s){history.unshift(s);document.getElementById('historyList').innerHTML=history.map(x=>'<p>'+x+'</p>').join('')||'Nenhuma atividade ainda.'}
-function tab(id,button){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active')}
-function choose(name,odds){selection={name,odds};document.getElementById('betbox').classList.remove('hidden');document.getElementById('selection').textContent=name+' · odd demonstrativa '+odds;document.getElementById('stake').value=''}
-function place(){let amount=Number(document.getElementById('stake').value);if(!selection||!Number.isFinite(amount)||amount<=0||amount>balance){alert('Informe créditos válidos, até o saldo disponível.');return}balance-=amount;let win=Math.random()<0.5;let result=win?amount*selection.odds:0;if(win)balance+=result;log('Palpite demo: '+selection.name+' — '+(win?'resultado simulado positivo: '+fmt(result):'resultado simulado sem retorno')+'.');update();document.getElementById('betbox').classList.add('hidden');alert(win?'Resultado simulado: '+fmt(result):'Resultado simulado: sem retorno.')}
-function roulette(color){let result=Math.random()<0.5?'Vermelho':'Preto';document.getElementById('rouletteResult').textContent='Saiu '+result+'.';log('Roleta demo: saiu '+result+'. Sua escolha: '+color+'.')}
-function dice(){let a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);document.getElementById('diceResult').textContent=a+' + '+b+' = '+(a+b);log('Dados demo: '+a+' e '+b+'.')}
+function log(s){history.unshift(s);renderHistory()}
+function renderHistory(){document.getElementById('historyList').innerHTML=history.length?history.map(x=>'<div class="history-item">'+x+'</div>').join(''):'<p class="muted">Nenhuma atividade ainda.</p>'}
+function show(id,b){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function validAmount(id){let n=Number(document.getElementById(id).value);if(!Number.isFinite(n)||n<=0||n>balance){alert('Informe um valor válido, maior que zero e dentro do saldo demo.');return null}return n}
+function pick(el,name,odds){document.querySelectorAll('.odd').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');choice={name,odds};document.getElementById('slip').classList.remove('hidden');document.getElementById('picked').textContent='Seleção: '+name+' • odd demonstrativa '+odds;document.getElementById('slip').scrollIntoView({behavior:'smooth'})}
+function simulateBet(){let n=validAmount('stake');if(n===null||!choice)return;balance-=n;let won=Math.random()<.48,ret=won?n*choice.odds:0;if(won)balance+=ret;update();let msg=won?'resultado simulado positivo: '+fmt(ret):'sem retorno nesta simulação';log('Esportes • '+choice.name+' • aposta fictícia '+fmt(n)+' • '+msg);document.getElementById('betresult').textContent=msg;choice=null;document.querySelectorAll('.odd').forEach(x=>x.classList.remove('selected'))}
+function roulette(){let n=validAmount('rouletteStake');if(n===null)return;balance-=n;let color=Math.random()<.5?'Vermelho':'Preto',chosen=document.getElementById('color').value,win=color===chosen;if(win)balance+=n*2;update();document.getElementById('rouletteResult').textContent='Saiu '+color+' • '+(win?'acerto demo! +'+fmt(n*2):'não foi dessa vez');log('Roleta • '+chosen+' • '+(win?'acerto':'não acertou')+' • rodada '+fmt(n))}
+function dice(){let a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6);document.getElementById('diceResult').textContent=a+' + '+b+' = '+(a+b);log('Dados • resultado '+a+' e '+b+' (soma '+(a+b)+')')}
+function slots(){let n=validAmount('slotStake');if(n===null)return;balance-=n;let symbols=['🍒','⭐','🔔','💎','🍀'],r=[0,0,0].map(()=>symbols[Math.floor(Math.random()*symbols.length)]),same=r[0]===r[1]&&r[1]===r[2],two=r[0]===r[1]||r[1]===r[2]||r[0]===r[2],gain=same?n*5:two?n*1.5:0;balance+=gain;update();document.getElementById('slotDisplay').textContent=r.join(' ');document.getElementById('slotResult').textContent=gain?'Resultado demo: +'+fmt(gain):'Sem combinação nesta rodada.';log('Slots • '+r.join(' ')+' • créditos retornados '+fmt(gain))}
+function resetDemo(){balance=1000;update();log('Saldo de demonstração restaurado para R$ 1.000,00')}
+function clearHistory(){history=[];renderHistory()}
 update();
-</script>
-</body>
-</html>
+</script></body></html>
